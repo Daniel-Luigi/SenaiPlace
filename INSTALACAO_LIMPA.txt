@@ -1,0 +1,98 @@
+SENAIPLACE — INSTALAÇÃO LIMPA
+
+IMPORTANTE
+- Este pacote é a aplicação. Ele NÃO contém as credenciais do novo Supabase.
+- Não reutilize a URL/chave do projeto antigo no config.js.
+- Não publique service_role/secret key no GitHub, Vercel ou navegador.
+- Mantenha o projeto antigo intacto até o novo estar aprovado.
+
+ORDEM DE INSTALAÇÃO
+
+A. CRIAR O NOVO SUPABASE
+1. Crie um projeto novo no Supabase. Anote nome, região e senha do banco em local seguro.
+2. Espere o banco ficar pronto.
+3. Abra SQL Editor > New query.
+4. Abra supabase/schema.sql deste pacote, copie tudo e execute UMA ÚNICA VEZ no projeto novo.
+5. Se executar sem erro, abra outra query e execute supabase/migrations/20261204_marketplace_management.sql UMA VEZ.
+6. Não execute schema.sql de novo depois.
+
+B. CRIAR O PRIMEIRO ADMINISTRADOR (MANUALMENTE)
+1. No Supabase, abra Authentication > Users > Add user.
+2. Crie o usuário administrador com o e-mail institucional e uma senha forte. Marque confirmação do e-mail se a opção existir.
+3. Copie o UID gerado para esse usuário.
+4. No SQL Editor, execute a consulta abaixo substituindo os valores. O UUID precisa ser o UID copiado do Authentication > Users:
+
+INSERT INTO public.profiles (id, full_name, ra, email, role, active)
+VALUES (
+  'COLE_AQUI_O_UID_DO_AUTH',
+  'NOME DO ADMINISTRADOR',
+  'RA_UNICO_DO_ADMIN',
+  'EMAIL_DO_ADMIN',
+  'super_admin',
+  true
+);
+
+5. Confirme em Table Editor > public.profiles que id corresponde exatamente ao UID e role=super_admin e active=true.
+6. Entre no site com esse usuário. Não crie o administrador pelo formulário do site: ele é a conta inicial.
+
+C. PUBLICAR A EDGE FUNCTION DE CADASTRO
+1. Supabase > Edge Functions > Deploy a new function > Via Editor.
+2. Nome EXATO: admin-create-user.
+3. Abra supabase/functions/admin-create-user/index.ts deste pacote, copie todo o conteúdo e publique.
+4. Em Edge Functions > Secrets, confirme as variáveis do projeto. Normalmente o Supabase fornece SUPABASE_URL, SUPABASE_ANON_KEY e SUPABASE_SERVICE_ROLE_KEY automaticamente às funções. Se o painel exigir configuração manual, adicione:
+   - SUPABASE_URL = Project URL do novo projeto
+   - SUPABASE_ANON_KEY = chave pública/anon do novo projeto
+   - SUPABASE_SERVICE_ROLE_KEY = chave secreta/service_role do novo projeto
+   Use a chave secreta SOMENTE nos Secrets do Supabase. Nunca no config.js, GitHub ou Vercel.
+5. Não é necessário publicar bootstrap-admin para este método: o primeiro administrador foi criado manualmente no Auth + profiles.
+
+D. CONFIGURAR O FRONT-END
+1. No Supabase, abra Project Settings > API (ou API Keys).
+2. Copie a Project URL e a Publishable key (ou anon public key).
+3. Abra config.js deste pacote e substitua os dois textos de exemplo pelos valores do NOVO projeto.
+4. Salve config.js. Não use Secret key/service_role.
+
+E. PUBLICAR NO GITHUB
+1. Crie um repositório novo, por exemplo senaiplace.
+2. Extraia este ZIP.
+3. Entre na pasta interna bashmove-senai.
+4. Envie o CONTEÚDO dessa pasta para a raiz do repositório (index.html deve ficar na raiz; não deixe uma pasta bashmove-senai duplicada dentro do repositório).
+5. Faça commit na branch main.
+
+F. PUBLICAR NA VERCEL
+1. Na Vercel, Add New > Project e importe o repositório novo.
+2. Framework Preset: Other.
+3. Root Directory: ./ (raiz do repositório).
+4. Build Command: deixe vazio/None; Output Directory: . (ou padrão para site estático).
+5. Deploy.
+6. Teste primeiro pelo domínio *.vercel.app novo. Só depois, se quiser, transfira o domínio antigo para o projeto novo.
+
+G. TESTES OBRIGATÓRIOS
+1. Login do super_admin.
+2. Criar usuário de teste com e-mail e RA nunca usados.
+3. Sair e entrar com o usuário novo.
+4. Criar item no Inventário.
+5. Criar anúncio e confirmar que aparece em Explorar.
+6. Abrir o site em outra conta e conferir que o anúncio aparece.
+7. Enviar oferta, aceitar/recusar e verificar Histórico.
+8. Testar no celular e desktop.
+
+SE ALGO FALHAR
+- Não execute schema.sql novamente.
+- Não crie um segundo super_admin sem entender o erro.
+- Abra Supabase > Edge Functions > admin-create-user > Logs e copie a mensagem do erro, sem compartilhar tokens/chaves.
+- Se o erro for no SQL, copie a mensagem completa do SQL Editor.
+
+SEGURANÇA E MIGRAÇÃO
+- Não apague o Supabase antigo, repositório antigo nem projeto antigo da Vercel até o novo passar em todos os testes.
+- Os anúncios/usuários antigos NÃO são copiados automaticamente. Se precisar deles, será necessário planejar uma migração de dados separada depois que a instalação limpa estiver estável.
+
+
+RECURSOS DE ACESSIBILIDADE (incluídos nesta versão)
+- VLibras: botão flutuante para tradução de conteúdos textuais para Libras; depende de conexão com a internet e do serviço oficial estar disponível.
+- Controles A− / A+ / A: diminuem, aumentam e restauram o tamanho do texto.
+- Alto contraste: alterna uma paleta de alto contraste.
+- Atalho “Pular para o conteúdo principal” ao pressionar Tab.
+- Foco de teclado visível e anúncio acessível das mensagens de status.
+- Respeito à preferência do sistema por movimento reduzido.
+Os controles de texto e contraste guardam a preferência localmente no navegador.

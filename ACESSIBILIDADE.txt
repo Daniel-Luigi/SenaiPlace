@@ -1,0 +1,19 @@
+SENAIPLACE — ACESSIBILIDADE
+
+Recursos adicionados:
+1. VLibras oficial, com botão flutuante para apoio à tradução de textos para Libras. A ferramenta depende de internet e não substitui revisão humana dos conteúdos em Libras.
+2. Aumentar, diminuir e restaurar tamanho do texto (A+, A− e A).
+3. Modo de alto contraste.
+4. Link para pular diretamente ao conteúdo principal usando teclado.
+5. Indicador de foco visível para navegação por teclado.
+6. Região aria-live para mensagens do sistema.
+7. Diálogo com semântica acessível e fechamento pelo Escape.
+8. Respeito à configuração de movimento reduzido do dispositivo.
+
+Teste recomendado antes de publicar:
+- Navegue sem mouse usando Tab, Shift+Tab, Enter, Espaço e Escape.
+- Teste os controles de contraste e tamanho do texto em desktop e celular.
+- Teste o VLibras com conexão à internet.
+- Verifique manualmente rótulos, textos alternativos e ordem de foco nas telas e formulários dinâmicos.
+
+Observação: a inclusão desses recursos é uma melhoria inicial de acessibilidade; não representa certificação automática de conformidade WCAG/eMAG.

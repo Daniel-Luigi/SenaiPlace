@@ -1,0 +1,11 @@
+SENAIPLACE — ATUALIZAÇÃO V4
+
+1) Faça backup antes de publicar. NÃO apague o projeto Supabase e NÃO execute schema.sql novamente.
+2) No GitHub, substitua os arquivos do repositório pelos arquivos desta pasta bashmove-senai. A Vercel publicará o site automaticamente.
+3) No Supabase > Edge Functions > admin-create-user > Code, substitua TODO o código pelo conteúdo de supabase/functions/admin-create-user/index.ts deste pacote e clique Deploy updates.
+4) Não crie outra função com nome diferente. O nome deve continuar admin-create-user.
+5) A função procura as chaves no servidor: SUPABASE_URL, SUPABASE_ANON_KEY (ou SUPABASE_PUBLISHABLE_KEY) e SUPABASE_SECRET_KEY (ou SUPABASE_SERVICE_ROLE_KEY). Não coloque chave secreta no config.js. Se uma dessas variáveis não estiver disponível automaticamente, configure-a em Edge Functions > Secrets usando os valores do projeto.
+6) Faça logout/login no site e teste criar um usuário com e-mail e RA que ainda não existam.
+7) Se falhar, a nova função retorna um campo "stage" e uma mensagem de diagnóstico para identificar a etapa. Envie a mensagem sem compartilhar tokens/chaves.
+
+A função valida o perfil do administrador com a sessão do próprio usuário e usa a chave privilegiada apenas para criar Auth users e gravar perfis. O log de auditoria é complementar e não bloqueia a criação.
